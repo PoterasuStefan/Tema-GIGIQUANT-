@@ -41,43 +41,20 @@ struct Node* citesteLista(FILE *fi)
 }
 double profit(double a, double b, double c,char* oras1, char* oras2, char* oras3, char* oras_profitabil)
 {
-    if(a!=b)
+
+    if((a>b && a>c) || (a<b && b==c))
     {
-        if(a>b)
-        {
-            strcpy(oras_profitabil,oras1);
-            return a-b;
-        }
-        else if (b>a)
-        {
-            strcpy(oras_profitabil,oras2);
-            return b-a;
-        }
+        strcpy(oras_profitabil,oras1);
+        return fabs(a-b);
     }
-    else if(a!=c)
+    if(b>a && b>c || (b<a && a==c))
     {
-        if(a>c)
-        {
-            strcpy(oras_profitabil,oras1);
-            return a-c;
-        }
-        else if (c>a)
-        {
-            strcpy(oras_profitabil,oras3);
-            return c-a;
-        }
+        strcpy(oras_profitabil,oras2);
+        return fabs(b-a);
     }
-    else if(b!=c)
+    if(c>a && c>b || (c<b && a==b))
     {
-        if(b>c)
-        {
-             strcpy(oras_profitabil,oras2);
-            return b-c;
-        }
-        else if (c>b)
-        {
-            strcpy(oras_profitabil,oras3);
-            return c-b;
-        }
-    }
+        strcpy(oras_profitabil,oras3);
+        return fabs(c-b);
+    }    
 }
