@@ -1,6 +1,6 @@
 #include "GQ2.H"
 
-int main(int argc, char const *argv[])
+int task2(int argc, char const *argv[])
 {
     //Verificam daca fisierele sunt cele bune
     int valid=0;
