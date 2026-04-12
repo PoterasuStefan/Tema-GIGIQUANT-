@@ -24,10 +24,9 @@ struct Node* citesteLista(FILE *fi)
 {
     struct Node* stackTop = NULL;
     double v;
-    long pos;
    while(1)
     {
-        pos=ftell(fi);
+        long pos=ftell(fi);
         if(fscanf(fi,"%lf", &v)==1)
         {
             push(&stackTop,v);
@@ -39,7 +38,7 @@ struct Node* citesteLista(FILE *fi)
     }
     return stackTop;
 }
-double profit(double a, double b, double c,char* oras1, char* oras2, char* oras3, char* oras_profitabil)
+double profit(double a, double b, double c,const char* oras1,const char* oras2,const char* oras3, char* oras_profitabil)
 {
 
     if((a>b && a>c) || (a<b && b==c))
@@ -56,5 +55,16 @@ double profit(double a, double b, double c,char* oras1, char* oras2, char* oras3
     {
         strcpy(oras_profitabil,oras3);
         return fabs(c-b);
-    }    
+    } 
+    return 0.0; //aici am facut asa doar pt style dar nu se va ajunge niciodata teoretic   
+}
+
+
+void deleteStack(struct Node**top){
+    while ((*top)!=NULL)
+    {
+        struct Node *temp=*top;
+        *top=(*top)->next;
+        free(temp);
+    }
 }

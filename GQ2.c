@@ -15,7 +15,6 @@ int main(int argc, char const *argv[])
     }
     //fprintf (fo,"salut");  
     char name1[20], name2[20], name3[20];
-    int k1,k2,k3;
     //CITIRE STACKS
     if(fgets(name1, sizeof(name1),fi) ==NULL)
     {
@@ -44,25 +43,27 @@ int main(int argc, char const *argv[])
     P3* stackTop3=citesteLista(fi);
     fscanf(fi, " ");//spatiu gol
 
-    int ok=1,i=0;
-    double a,b,c,profit_zilnic;
+    int i=0;
     char oras_profitabil[20];
     
     while(stackTop1!=NULL && stackTop2!=NULL && stackTop3!=NULL )
     {
         
         i++;//nr zilei
-        a=pop(&stackTop1);
-        b=pop(&stackTop2);
-        c=pop(&stackTop3);
+        double a=pop(&stackTop1);
+        double b=pop(&stackTop2);
+        double c=pop(&stackTop3);
         if((a==b && b !=c) || (a==c && c!=b) || (b==c && c!=a))
         {
-            profit_zilnic=profit(a,b,c,name1,name2,name3,oras_profitabil);
+            double profit_zilnic=profit(a,b,c,name1,name2,name3,oras_profitabil);
             fprintf (fo,"ziua %i - %.2lf - %s\n",i,profit_zilnic,oras_profitabil);
         }
     }
            
         
+    deleteStack(&stackTop1);
+    deleteStack(&stackTop3);
+    deleteStack(&stackTop2);
 
     fclose(fi);
     fclose(fo);
