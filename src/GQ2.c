@@ -2,7 +2,12 @@
 
 int main(int argc, char const *argv[])
 {
-    
+    //Verificam daca fisierele sunt cele bune
+    int valid=0;
+    if(strstr(argv[1],"data6") || strstr(argv[1],"data7") || strstr(argv[1],"data8") || strstr(argv[1],"data9") || strstr(argv[1],"data10"))
+        valid=1;
+    if(!valid)
+        return 0;
     //Verificari fisiere
     FILE *fi = fopen(argv[1], "r" );
     FILE *fo = fopen(argv[2], "w");
