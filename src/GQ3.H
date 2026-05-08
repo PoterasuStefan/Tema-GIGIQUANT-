@@ -17,9 +17,10 @@ typedef struct TreeNode{
 
 
 
-StockList * nodNou (char *sym);
+StockList * nodNou (const char *sym);
 TreeNode * createTreeNode(int d);
-void insereazaActiune (TreeNode* root, char*simbol, double* preturiActiune, int nrZile, int input_id);
+void insereazaActiune (TreeNode* root, const char*simbol, const double* preturiActiune, int nrZile, int input_id);
 void printStock(FILE* fo, TreeNode *a,TreeNode *b, int target_id,int *first);
 void parcurgere(FILE* fo, TreeNode *root, int target_id,int*first);
 void parcurgereOglinda(FILE * fo, TreeNode* a,TreeNode* b,int target_id,int*first );
+void deleteTree(TreeNode* root);

@@ -1,6 +1,6 @@
 #include "GQ3.H"
 
-StockList * nodNou (char *sym)
+StockList * nodNou (const char *sym)
 {
     StockList* newNode = (StockList*)malloc(sizeof(StockList));
     strcpy(newNode->symbol,sym);
@@ -18,7 +18,7 @@ TreeNode * createTreeNode(int d)
     return newNode;
 }
 
-void insereazaActiune (TreeNode* root, char*simbol, double* preturiActiune, int nrZile,int input_id)
+void insereazaActiune (TreeNode* root,const char*simbol, const double* preturiActiune, int nrZile,int input_id)
 {
     TreeNode* current =root;
     for(int i=1; i<nrZile; i++)
@@ -57,19 +57,17 @@ void printStock(FILE* fo, TreeNode *a,TreeNode *b,int target_id,int *first)
             StockList* bCurrent= b->stocks;
             while(bCurrent!=NULL)
             {
-                int id_min, id_max;
-                char* symb_min, *symb_max;
+                int id_min;
+                const char* symb_min, *symb_max;
                 if(aCurrent->id<bCurrent->id )
                 {
                     id_min=aCurrent->id;
-                    id_max=bCurrent->id;
                     symb_min=aCurrent->symbol;
                     symb_max=bCurrent->symbol;
                 }
                 else
                 {
                     id_min=bCurrent->id;
-                    id_max=aCurrent->id;
                     symb_min=bCurrent->symbol;
                     symb_max=aCurrent->symbol;
                 }
@@ -105,10 +103,18 @@ void parcurgere(FILE* fo, TreeNode *root, int target_id,int *first)
     if(root==NULL)return;
     parcurgereOglinda(fo, root->left, root->right,target_id,first);
 }
-void Afisare (TreeNode* root)
+
+void deleteTree(TreeNode* root)
 {
-    TreeNode* current =root;
-    if(current->left!=NULL)
-        current=current->left;
-    
+    if(root==NULL) return;
+    deleteTree(root->left);
+    deleteTree(root->right);
+    StockList* currentStock=root->stocks;
+    while(currentStock!=NULL)
+    {
+        StockList* nextStock=currentStock->next;
+        free(currentStock);
+        currentStock=nextStock;
+    }
+    free(root);
 }

@@ -27,7 +27,7 @@ int task3(int argc, char const *argv[])
     //citire companii 
     char linie[1000];
     if(fgets(linie,sizeof(linie),fi)){
-        char *p = strtok(linie, ",\n\r ");
+        const char *p = strtok(linie, ",\n\r ");
         int i=0;
         while(p!=NULL && i<10)
         {
@@ -41,7 +41,7 @@ int task3(int argc, char const *argv[])
     int zile = 0;
     while(fgets(linie, sizeof(linie), fi) && zile <50)
     {   int id=0;
-        char *p=strtok(linie,",\n\r ");
+        const char *p=strtok(linie,",\n\r ");
         while(p!=NULL&&id<10)
         {
             
@@ -61,6 +61,8 @@ int task3(int argc, char const *argv[])
     int first=1;
     for(int i=0;i<10;i++)
         parcurgere(fo,root,i,&first);
+    deleteTree(root);
+
     fclose(fi);
     fclose(fo);
 return 0;
