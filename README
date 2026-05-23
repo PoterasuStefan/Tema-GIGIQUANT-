@@ -1,6 +1,6 @@
 Proiect realizat în cadrul facultății de Automatică și Calculatoare UPB
 
 Proiectul este împărțit în 4 teme (cerințele sunt în PDF) iar pentru fiecare am făcut un "main", o bibliotecă și un header, pe care mai apoi le-am unit în Main_complet.c pentru a putea rula cu checkerul făcut de facultate.
-Pentru a rula, proiectul are nevoie de fișiere .txt ca date de intrare (pe care nu le-am inclus în repository)
+Pentru a rula, proiectul are nevoie de fișiere .in ca date de intrare 
 
 Dacă cineva dorește să preia repo-ul și să îl modifice, recomand să începeți cu logica de la task3 care ar putea fi eficientizată
