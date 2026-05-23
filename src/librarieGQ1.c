@@ -1,21 +1,21 @@
 #include "GQ1.H"
 
-void addAtBeginning (Node **head, double v)
+void addAtBeginning1 (Node1 **head, double v)
 {
-    Node* newNode = (Node*)malloc(sizeof(Node));
+    Node1* newNode = (Node1*)malloc(sizeof(Node1));
     newNode->val=v;
     newNode->next= *head;
     *head = newNode;
 }
-void addAtEnd(Node**head, double v)
+void addAtEnd1(Node1**head, double v)
 {
     if(*head==NULL) 
     {
-      addAtBeginning (head, v);
+      addAtBeginning1 (head, v);
       return;
     }
-    Node * aux = *head;
-    Node *newNode = (Node*)malloc(sizeof(Node));
+    Node1 * aux = *head;
+    Node1 *newNode = (Node1*)malloc(sizeof(Node1));
     newNode->val=v;
     newNode->next=NULL;
     while(aux->next!=NULL)
@@ -26,18 +26,18 @@ double trunchiere(double x)
 {
     return trunc (x*1000.0)/1000.0;
 }
-double calculRandament(Node **head,int n)
+double calculRandament(Node1 **head,int n)
 {
     if(*head == NULL || n <= 1)
         return 0.0;
     double pretTrecut, rTotal = 0;
-    Node *current = *head;
+    Node1 *current = *head;
     if(current->next!=NULL)
     {
        pretTrecut=current->val;
        current=current->next;
     }
-    while(current!=NULL)
+    while(current!=NULL)//calculam randamentul pentru toate nodurile
     {
         double pretCurent=current->val;
         double rCurent=(pretCurent-pretTrecut)/pretTrecut;
@@ -46,15 +46,15 @@ double calculRandament(Node **head,int n)
         pretTrecut=pretCurent;
         current=current->next;
     }
-    rTotal/=(n-1);
+    rTotal/=(n-1);//rTotal stocheaza acum randamentul mediu
     return rTotal;
 }
-double calculVolatilitate (Node *Head, int n, double R_mediu)
+double calculVolatilitate (Node1 *Head, int n, double R_mediu)//calculat dupa formula
 {
     if(Head==NULL || n<=1)
         return 0;
     double V=0,sum=0;
-    Node * aux=Head;
+    Node1 * aux=Head;
     if(aux->next!=NULL)
         aux=aux->next;
     while(aux!=NULL)
@@ -66,9 +66,9 @@ double calculVolatilitate (Node *Head, int n, double R_mediu)
     V=sqrt(sum);
     return V;
 }
-void deleteList(Node **head)
+void deleteList(Node1 **head)
 {
-    Node *headcopy;
+    Node1 *headcopy;
     while(*head!=NULL)
     {
         headcopy = (*head)->next;

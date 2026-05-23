@@ -41,6 +41,7 @@ fractie aduna(fractie a, fractie b)
     rez.numarator=a.numarator * (numitor_comun / a.numitor) + b.numarator * (numitor_comun / b.numitor);
     return simplificata(rez);
 }
+/*
 void stege_val_vector(int v[],int poz,int *n)
 {
     int aux=*n;
@@ -51,6 +52,7 @@ void stege_val_vector(int v[],int poz,int *n)
     }
     (*n)--;
 }
+*/
 void addAtBeginning (IntervalNode **head, double a, double b)
 {
     IntervalNode* newNode = (IntervalNode*)malloc(sizeof(IntervalNode));
@@ -60,15 +62,27 @@ void addAtBeginning (IntervalNode **head, double a, double b)
     *head=newNode;
 }
 void addAtEnd (IntervalNode**head, double a,double b){
-    IntervalNode *aux=*head;
-    IntervalNode *newNode=(IntervalNode*)malloc(sizeof(IntervalNode));
-    newNode->inceput=a;
-    newNode->sfarsit=b;
     if(*head==NULL) addAtBeginning(head,a,b);
-    else{
+    else
+    {
+        IntervalNode *aux=*head;
+        IntervalNode *newNode=(IntervalNode*)malloc(sizeof(IntervalNode));
+        newNode->inceput=a;
+        newNode->sfarsit=b;
         while(aux->next!=NULL) aux=aux->next;
         aux->next=newNode;
         newNode->next=NULL;
+    }
+}
+
+void sterge(IntervalNode *headInterval)
+{
+    IntervalNode *aux_free;
+    while(headInterval!=NULL)
+    {
+        aux_free=headInterval;
+        headInterval=headInterval->next;
+        free(aux_free);
     }
 }
 
@@ -77,15 +91,19 @@ void Sort_Interval(const double v[], int n,double d,IntervalNode**head,double p_
     int i;
     double min=v[0],max=v[0];
     //setam intervale
-    for(i=0;i<n+2;i++)
+    for(i=0;i<n+2;i++)//am pus n+2 ca sa nu mai fac verificarile manuale mai jos
     {
         if(v[i]<min)
             min=v[i];
         if(v[i]>max)
             max=v[i];
-    }
+    }/*
+    if (p_start < min) min = p_start;
+    if (p_start > max) max = p_start;
+    if (p_target < min) min = p_target;
+    if (p_target > max) max = p_target;*/
     double x = min;
-    while(x<max)
+    while(x<max)//facem intervalele
     {
         addAtEnd(head,x,x+d);
         x+=d;
@@ -100,7 +118,7 @@ void Sort_Interval(const double v[], int n,double d,IntervalNode**head,double p_
             if(v[i]>curr->inceput && v[i]<curr->sfarsit)
                 ok=1;
         }
-        if(ok==0)
+        if(ok==0)//stergem intervalul daca e gol
         {
             IntervalNode *deSters=curr;
             if(prev== NULL)
@@ -124,10 +142,10 @@ void Sort_Interval(const double v[], int n,double d,IntervalNode**head,double p_
 int Matrice(const double v[], int n, fractie T[][50], IntervalNode *head)
 {
     int i,j,k=0;
-    int countT[50][50] = {0};
+    int countT[50][50] = {0};//matricea de stari
 
     IntervalNode *aux =head;
-    while(aux!=NULL)//k=nr intervale
+    while(aux!=NULL)//calculam k = nr intervale
     {
         k++;
         aux=aux->next;
@@ -139,7 +157,7 @@ int Matrice(const double v[], int n, fractie T[][50], IntervalNode *head)
         int stare_curent=-1;
         int stare_urmatoare=-1;
         int index=0;
-        while(aux!=NULL)//cautam legaturi
+        while(aux!=NULL)//cautam legaturi(muchii)
         {
             if(v[i]>=aux->inceput&&v[i]<aux->sfarsit)
             {
@@ -175,7 +193,7 @@ int Matrice(const double v[], int n, fractie T[][50], IntervalNode *head)
             }
         }
     }
-    return k;
+    return k;//returnam nr de stari
 
 }
 void Markov(int k,fractie T[][50], IntervalNode *head, double P_start, double P_target, int zile_k, FILE *fo)
@@ -184,7 +202,7 @@ void Markov(int k,fractie T[][50], IntervalNode *head, double P_start, double P_
     int id_target=-1;
     IntervalNode *aux=head;
     int i=0;
-    while(aux!=NULL)
+    while(aux!=NULL)//cautam id-ul P_start si P_target
     {
         if(P_start >= aux->inceput && P_start < aux->sfarsit)
             id_start=i;
@@ -194,13 +212,13 @@ void Markov(int k,fractie T[][50], IntervalNode *head, double P_start, double P_
     }
     fractie stare_curenta[50], stare_urmatoare[50];
     //toate nodurile le facem 0/1 cu exceptia P_start
-    for(i =0; i<k;i++)
+    for(i =0; i<k;i++)//initializam cu 0/1 vectorul de stari
     {
         stare_curenta[i].numarator=0;
         stare_curenta[i].numitor=1;
     }
     if(id_start!=-1)
-        stare_curenta[id_start].numarator=1;
+        stare_curenta[id_start].numarator=1;//incepem cu 100%
 
     for(int zi=1; zi<=zile_k;zi++)//parcurgerea
     {
@@ -228,11 +246,12 @@ void Markov(int k,fractie T[][50], IntervalNode *head, double P_start, double P_
             stare_urmatoare[i].numitor=1;
         }
         
-        for(int dest_j=0; dest_j<k; dest_j++)
+        for(int dest_j=0; dest_j<k; dest_j++)//j destinatia 
         {
             for(int stare_i=0; stare_i<k; stare_i++)
             {
                 if (stare_curenta[stare_i].numarator > 0 && T[stare_i][dest_j].numarator > 0) {
+                        //probabilitatea destinatiei j = suma probabilitatilor de a fi in starea i * T[i][j]
                         fractie prob_tranzitie = inmulteste(stare_curenta[stare_i], T[stare_i][dest_j]);
                         stare_urmatoare[dest_j] = aduna(stare_urmatoare[dest_j], prob_tranzitie);
                     }

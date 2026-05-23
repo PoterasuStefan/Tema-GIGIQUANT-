@@ -15,12 +15,10 @@ int task2(int argc, char const *argv[])
     { 
         if(fi) fclose(fi);
         if(fo) fclose(fo);
-       //printf("Nu se deschide");
         return 0;
     }
-    //fprintf (fo,"salut");  
     char name1[20], name2[20], name3[20];
-    //CITIRE STACKS
+    //CITIRE STACKS (cate o zi + toate valorile ei)
     if(fgets(name1, sizeof(name1),fi) ==NULL)
     {
         fclose(fi);

@@ -59,8 +59,8 @@ int task3(int argc, char const *argv[])
         insereazaActiune(root,simboluri[i],preturi[i],zile,i);
     }
     int first=1;
-    for(int i=0;i<10;i++)
-        parcurgere(fo,root,i,&first);
+    for(int i=0;i<10;i++)//parcurgerea o facem de 10 ori pentru a afisa in ordinea corecta (puteam sa fac mai eficient dar din moment ce nu am adancime foarte mare a arborelui am lasat asa)
+        parcurgereOglinda(fo,root->left,root->right,i,&first);
     deleteTree(root);
 
     fclose(fi);

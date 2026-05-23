@@ -37,9 +37,9 @@ void insereazaActiune (TreeNode* root,const char*simbol, const double* preturiAc
     } 
     StockList*Node =nodNou(simbol);
     Node->id=input_id;
-    if(current->stocks == NULL) {
+    if(current->stocks == NULL) {//daca nu avem deja stocks in lista, noul nod devine capul listei
         current->stocks = Node;
-    } else {
+    } else {//traversam si o punem la sfarist
         StockList* temp = current->stocks;
         while(temp->next != NULL) {
             temp = temp->next;
@@ -59,6 +59,7 @@ void printStock(FILE* fo, TreeNode *a,TreeNode *b,int target_id,int *first)
             {
                 int id_min;
                 const char* symb_min, *symb_max;
+                //ordornare alfabetica
                 if(aCurrent->id<bCurrent->id )
                 {
                     id_min=aCurrent->id;
@@ -71,7 +72,7 @@ void printStock(FILE* fo, TreeNode *a,TreeNode *b,int target_id,int *first)
                     symb_min=bCurrent->symbol;
                     symb_max=aCurrent->symbol;
                 }
-                if(id_min==target_id)
+                if(id_min==target_id)//daca e id-ul cautat afisam perechea
                 {
                     if(*first==1)
                     {
@@ -98,11 +99,7 @@ void parcurgereOglinda(FILE * fo, TreeNode* a,TreeNode* b,int target_id,int *fir
     parcurgereOglinda(fo,a->left, b->right,target_id,first);
     parcurgereOglinda(fo, a->right,b->left,target_id,first);
 }
-void parcurgere(FILE* fo, TreeNode *root, int target_id,int *first)
-{
-    if(root==NULL)return;
-    parcurgereOglinda(fo, root->left, root->right,target_id,first);
-}
+
 
 void deleteTree(TreeNode* root)
 {

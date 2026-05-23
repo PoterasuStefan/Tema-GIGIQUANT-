@@ -25,7 +25,7 @@ int task4(int argc, char const *argv[])
         fclose(fo);
         return 0;
     }
-    double vector[20];
+    double vector[1000];
     
     for(i=0;i<n;i++)
     {
@@ -33,11 +33,13 @@ int task4(int argc, char const *argv[])
             return -1;
     }
     IntervalNode *headInterval=NULL;
-    Sort_Interval(vector,n,d,&headInterval,P_start,P_target);
-    fractie T[50][50];
-    int stari = Matrice(vector,n,T,headInterval);//k = Numarul de noduri
-    Markov(stari,T,headInterval,P_start,P_target,k,fo);
-   
+    Sort_Interval(vector,n,d,&headInterval,P_start,P_target);//construim intervalele de pret
+    fractie T[50][50];//matricea de tranzitie (o construim mai jos in matrice() )
+    int stari = Matrice(vector,n,T,headInterval);//k = Numarul de noduri 
+    Markov(stari,T,headInterval,P_start,P_target,k,fo);//calculam probabilitatea ca actiunea sa ajunga din P_start in P_target
+    sterge(headInterval);
+    fclose(fi);
+    fclose(fo);
 
 
 

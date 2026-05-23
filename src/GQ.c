@@ -10,7 +10,7 @@ int task1(int argc, char const *argv[])
         return 0;
     int n,i;
     double val,randament,volatilitate;
-    Node * head=NULL;
+    Node1 * head=NULL;
     FILE *fi = fopen(argv[1], "r" );
     FILE *fo = fopen(argv[2], "w");
     if(fi==NULL || fo==NULL)
@@ -30,7 +30,7 @@ int task1(int argc, char const *argv[])
     for(i=0;i<n;i++)
     {
         if(fscanf(fi,"%lf",&val)==1)
-        addAtEnd(&head, val);
+        addAtEnd1(&head, val);
     }
     randament = calculRandament(&head,n);
     volatilitate=calculVolatilitate (head,n,randament);
