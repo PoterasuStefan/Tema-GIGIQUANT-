@@ -6,3 +6,6 @@ Proiectul este împărțit în 4 teme (cerințele sunt în PDF) iar pentru fieca
 Pentru a rula, proiectul are nevoie de fișiere .in ca date de intrare 
 
 Dacă cineva dorește să preia repo-ul și să îl modifice, recomand să începeți cu logica de la task3 care ar putea fi eficientizată
+
+STRUCTURA FISIERELOR: 
+Am 3 fisiere pentru fiecare task si Main_complet.c care actioneaza ca un "sorter"
